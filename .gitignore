@@ -1,0 +1,11 @@
+## .NET
+bin/
+obj/
+
+## SQLite
+*.db
+*.db-shm
+*.db-wal
+
+## User settings
+appsettings.*.user.json

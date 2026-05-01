@@ -1,0 +1,73 @@
+@model IEnumerable<FinanceTracker.Models.Transaction>
+
+@{
+    ViewData["Title"] = "Transactions";
+    var totalIncome = Model.Where(t => t.TransactionType == TransactionType.Income).Sum(t => t.Amount);
+    var totalExpense = Model.Where(t => t.TransactionType == TransactionType.Expense).Sum(t => t.Amount);
+    var balance = totalIncome - totalExpense;
+}
+
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h1 class="mb-0">Transactions</h1>
+    <a asp-action="Create" class="btn btn-primary">Add Transaction</a>
+</div>
+
+<div class="row mb-4">
+    <div class="col-md-4 mb-2">
+        <div class="card border-success">
+            <div class="card-body">
+                <h6 class="text-success">Income</h6>
+                <h4>@totalIncome.ToString("C")</h4>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4 mb-2">
+        <div class="card border-danger">
+            <div class="card-body">
+                <h6 class="text-danger">Expense</h6>
+                <h4>@totalExpense.ToString("C")</h4>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4 mb-2">
+        <div class="card border-primary">
+            <div class="card-body">
+                <h6 class="text-primary">Balance</h6>
+                <h4>@balance.ToString("C")</h4>
+            </div>
+        </div>
+    </div>
+</div>
+
+<table class="table table-striped align-middle">
+    <thead>
+        <tr>
+            <th>Date</th>
+            <th>Type</th>
+            <th>Category</th>
+            <th>Description</th>
+            <th class="text-end">Amount</th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var item in Model)
+        {
+            <tr>
+                <td>@item.Date.ToShortDateString()</td>
+                <td>
+                    <span class="badge @(item.TransactionType == TransactionType.Income ? "text-bg-success" : "text-bg-danger")">
+                        @item.TransactionType
+                    </span>
+                </td>
+                <td>@item.Category</td>
+                <td>@item.Description</td>
+                <td class="text-end">@item.Amount.ToString("C")</td>
+                <td class="text-end">
+                    <a asp-action="Edit" asp-route-id="@item.Id" class="btn btn-sm btn-outline-secondary">Edit</a>
+                    <a asp-action="Delete" asp-route-id="@item.Id" class="btn btn-sm btn-outline-danger">Delete</a>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>
